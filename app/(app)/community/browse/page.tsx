@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { browseCommunityPosts } from "@/app/actions/community-posts";
 import { getCommunityTopics } from "@/app/actions/community-topics";
-import { CommunityPostDisplay } from "@/components/community/community-post-display";
+import { CommunityPublicationDirectory } from "@/components/community/community-publication-directory";
 import { CommunityTabs } from "@/components/community/community-tabs";
 import { ActionButton, EmptyState, PageContainer, PageHeader } from "@/components/ui/app-ui";
 
@@ -36,7 +36,6 @@ export default async function CommunityBrowsePage({ searchParams }: Props) {
     ? postsResult.value
     : { posts: [], total: 0, page: 1, pageCount: 1, migrationRequired: false };
   const topics = topicsResult.status === "fulfilled" ? topicsResult.value : [];
-  const currentPath = url(params, data.page);
 
   return (
     <PageContainer className="py-6 sm:py-8">
@@ -100,10 +99,7 @@ export default async function CommunityBrowsePage({ searchParams }: Props) {
                 <Link href="/community/browse" className="text-sm font-semibold text-[#8a3f1e] hover:underline">Clear filters</Link>
               </div>
               <div className="mt-3 space-y-3">
-                {data.posts.length ? data.posts.map((post) => (
-                  <CommunityPostDisplay key={post.id} post={post} compact href={`/community/posts/${post.id}`}
-                    editHref={post.can_edit ? `/community/posts/${post.id}/edit` : null} pinReturnTo={currentPath} />
-                )) : <EmptyState title="No discussions found" description="Try another topic or broaden your search." />}
+                {data.posts.length ? <CommunityPublicationDirectory posts={data.posts} /> : <EmptyState title="No discussions found" description="Try another topic or broaden your search." />}
               </div>
               <nav aria-label="Community results pages" className="mt-6 grid grid-cols-3 items-center rounded-xl border border-[#ead6c5] bg-white/75 p-4 text-sm">
                 <div>{data.page > 1 ? <Link href={url(params, data.page - 1)} className="font-semibold text-[#8a3f1e]">Previous</Link> : null}</div>
