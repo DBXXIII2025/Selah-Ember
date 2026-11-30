@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
-  deleteOpenCommunityPost,
   getOpenCommunityFeedForPublicPage,
   getRecentCommunityMembersForPublicPage,
 } from "@/app/actions/community-posts";
@@ -9,7 +8,7 @@ import { getCommunityTopics } from "@/app/actions/community-topics";
 import { getVisibleEvents } from "@/app/actions/events";
 import { getDiscoverStudyGroupsForPublicPage } from "@/app/actions/groups";
 import { getVisiblePrayerRequests } from "@/app/actions/prayer";
-import { CommunityPostDisplay } from "@/components/community/community-post-display";
+import { CommunityPublicationDirectory } from "@/components/community/community-publication-directory";
 import { CommunityTabs } from "@/components/community/community-tabs";
 import { CommunityTopicPicker } from "@/components/community/community-topic-picker";
 import { ActionButton, ContentCard, EmptyState, PageContainer, PageHeader, SectionHeader } from "@/components/ui/app-ui";
@@ -102,7 +101,7 @@ export default async function CommunityPage({ searchParams }: CommunityPageProps
           <section aria-label="Recent Community activity" className="space-y-4">
             <SectionHeader
               title="Recent Community activity"
-              description="Recent conversations and shared encouragement."
+              description="Browse recent publications by member, or open a title to read the original post."
               action={<div className="flex flex-wrap gap-2"><ActionButton href="/community/browse">Browse all posts</ActionButton>{data.isSignedIn ? <ActionButton href="/community/new" variant="secondary">Create general post</ActionButton> : null}</div>}
             />
             {!data.community ? (
@@ -125,26 +124,7 @@ export default async function CommunityPage({ searchParams }: CommunityPageProps
                 action={data.isSignedIn ? <ActionButton href="/community/new">Create general post</ActionButton> : <ActionButton href="/signin">Sign in to post</ActionButton>}
               />
             ) : (
-              data.posts.map((post) => (
-                <div key={post.id} className="space-y-3">
-                  <CommunityPostDisplay
-                    post={post}
-                    href={`/community/posts/${post.id}`}
-                    editHref={post.can_edit ? `/community/posts/${post.id}/edit` : null}
-                    pinReturnTo="/community"
-                    compact
-                  />
-                  {post.can_delete ? (
-                    <form action={deleteOpenCommunityPost}>
-                      <input type="hidden" name="post_id" value={post.id} />
-                      <input type="hidden" name="return_to" value="/community" />
-                      <button type="submit" className="text-sm font-semibold text-[#8a3f1e] hover:text-[#b94f22]">
-                        Delete post
-                      </button>
-                    </form>
-                  ) : null}
-                </div>
-              ))
+              <CommunityPublicationDirectory posts={data.posts} />
             )}
           </section>
 
