@@ -12,6 +12,7 @@ const publicPages = [
   { path: "/discover/groups", name: "group discovery" },
   { path: "/signin", name: "sign in" },
   { path: "/signup", name: "sign up" },
+  { path: "/forgot-password", name: "password recovery" },
   { path: "/delete-account", name: "account deletion" },
 ];
 
@@ -76,9 +77,11 @@ test.describe("automated accessibility", () => {
     const email = page.getByRole("textbox", { name: "Email" });
     await email.focus();
     await page.keyboard.press("Tab");
-    await expect(page.getByRole("textbox", { name: "Password" })).toBeFocused();
+    await expect(page.getByLabel("Password", { exact: true })).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "Show password" })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Forgot password?" })).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "Sign in" })).toBeFocused();
   });

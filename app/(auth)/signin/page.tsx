@@ -12,11 +12,12 @@ export const metadata: Metadata = {
 type SignInPageProps = {
   searchParams: Promise<{
     message?: string;
+    reset?: string;
   }>;
 };
 
 export default async function SignInPage({ searchParams }: SignInPageProps) {
-  const { message } = await searchParams;
+  const { message, reset } = await searchParams;
 
   return (
     <section className="rounded-2xl border border-[#ead6c5] bg-white/75 p-8 shadow-sm">
@@ -27,6 +28,12 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
       <p className="mt-3 leading-7 text-[#67564c]">
         Return to your Selah Ember fellowship space.
       </p>
+
+      {reset === "success" && (
+        <p role="status" className="mt-6 rounded-xl bg-[#fff4e8] px-4 py-3 text-sm text-[#8a3f1e]">
+          Password updated. Sign in with your new password.
+        </p>
+      )}
 
       {message ? (
         <p className="mt-6 rounded-xl border border-[#e5b08c] bg-[#fff4e8] px-4 py-3 text-sm text-[#8a3f1e]">
@@ -48,6 +55,11 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
         <div>
           <label htmlFor="signin-password" className="text-sm font-medium text-[#3b312b]">Password</label>
           <PasswordField id="signin-password" required autoComplete="current-password" />
+          <div className="mt-2 text-right">
+            <Link href="/forgot-password" className="inline-flex min-h-8 items-center text-sm font-semibold text-[#8a3f1e] underline hover:text-[#b94f22]">
+              Forgot password?
+            </Link>
+          </div>
         </div>
         <button
           type="submit"
