@@ -19,6 +19,7 @@ export default defineConfig({
     : [["list"], ["html", { outputFolder: reportDir, open: "never" }]],
   use: {
     baseURL,
+    launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE },
     screenshot: "only-on-failure",
     trace: "on-first-retry",
   },
@@ -33,6 +34,7 @@ export default defineConfig({
     : {
         command: `node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port ${port}`,
         url: baseURL,
+        env: { NEXT_PUBLIC_SITE_URL: baseURL },
         reuseExistingServer: !process.env.CI,
         timeout: 300_000,
       },

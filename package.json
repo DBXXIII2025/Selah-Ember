@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:e2e": "playwright test tests/e2e/smoke.spec.ts",
+    "test:e2e": "playwright test tests/e2e/smoke.spec.ts tests/e2e/password-recovery.spec.ts",
     "test:a11y": "playwright test tests/e2e/accessibility.spec.ts",
     "test:e2e:ui": "playwright test --ui"
   },
@@ -18,7 +18,7 @@
     "clsx": "^2.1.1",
     "framer-motion": "^12.40.0",
     "lucide-react": "^1.16.0",
-    "next": "^16.4.4",
+    "next": "16.4.5",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-hook-form": "^7.76.1",
@@ -33,7 +33,7 @@
     "@types/react": "^19.2.15",
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.4",
-    "eslint-config-next": "^16.4.4",
+    "eslint-config-next": "16.4.5",
     "tailwindcss": "^4.3.0",
     "typescript": "^6.0.3"
   }
